@@ -1,0 +1,30 @@
+{% set currentSection = Route.getCurrentRoute.getName|split('.')|first %}
+
+{% if currentSection == 'transactions' %}
+    <nav class="section-tabs" aria-label="{{ 'transactions'|_ }}">
+        <a href="{{ route('transactions.index', ['withdrawal']) }}"{% if objectType|default('') == 'withdrawal' %} aria-current="page"{% endif %}>{{ 'expenses'|_ }}</a>
+        <a href="{{ route('transactions.index', ['deposit']) }}"{% if objectType|default('') == 'deposit' %} aria-current="page"{% endif %}>{{ 'income'|_ }}</a>
+        <a href="{{ route('transactions.index', ['transfers']) }}"{% if objectType|default('') in ['transfers', 'transfer'] %} aria-current="page"{% endif %}>{{ 'transfers'|_ }}</a>
+    </nav>
+{% elseif currentSection == 'accounts' %}
+    <nav class="section-tabs" aria-label="{{ 'accounts'|_ }}">
+        <a href="{{ route('accounts.index', ['asset']) }}"{% if objectType|default('') == 'asset' %} aria-current="page"{% endif %}>{{ 'asset_accounts'|_ }}</a>
+        <a href="{{ route('accounts.index', ['expense']) }}"{% if objectType|default('') == 'expense' %} aria-current="page"{% endif %}>{{ 'expense_accounts'|_ }}</a>
+        <a href="{{ route('accounts.index', ['revenue']) }}"{% if objectType|default('') == 'revenue' %} aria-current="page"{% endif %}>{{ 'revenue_accounts'|_ }}</a>
+        <a href="{{ route('accounts.index', ['liabilities']) }}"{% if objectType|default('') == 'liabilities' %} aria-current="page"{% endif %}>{{ 'liabilities_accounts'|_ }}</a>
+    </nav>
+{% elseif currentSection in ['rules', 'rule-groups', 'recurring', 'webhooks'] %}
+    <nav class="section-tabs" aria-label="{{ 'automation'|_ }}">
+        <a href="{{ route('rules.index') }}"{% if currentSection in ['rules', 'rule-groups'] %} aria-current="page"{% endif %}>{{ 'rules'|_ }}</a>
+        <a href="{{ route('recurring.index') }}"{% if currentSection == 'recurring' %} aria-current="page"{% endif %}>{{ 'recurrences'|_ }}</a>
+        {% if true == featuringWebhooks %}
+            <a href="{{ route('webhooks.index') }}"{% if currentSection == 'webhooks' %} aria-current="page"{% endif %}>{{ 'webhooks'|_ }}</a>
+        {% endif %}
+    </nav>
+{% elseif currentSection in ['categories', 'tags', 'object-groups'] %}
+    <nav class="section-tabs" aria-label="{{ 'categories_and_tags'|_ }}">
+        <a href="{{ route('categories.index') }}"{% if currentSection == 'categories' %} aria-current="page"{% endif %}>{{ 'categories'|_ }}</a>
+        <a href="{{ route('tags.index') }}"{% if currentSection == 'tags' %} aria-current="page"{% endif %}>{{ 'tags'|_ }}</a>
+        <a href="{{ route('object-groups.index') }}"{% if currentSection == 'object-groups' %} aria-current="page"{% endif %}>{{ 'object_groups_menu_bar'|_ }}</a>
+    </nav>
+{% endif %}

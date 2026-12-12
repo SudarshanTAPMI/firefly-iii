@@ -15,100 +15,98 @@
     </div>
 {% endif %}
 
-{# SUCCESS MESSAGE (ALWAYS SINGULAR) #}
-{% if session_has('success') %}
-    <div class="alert alert-success alert-dismissible" role="alert">
-        <button type="button" class="close" data-dismiss="alert">
-            <span>&times;</span><span class="sr-only">{{ 'close'|_ }}</span>
-        </button>
-        <strong>{{ 'flash_success'|_ }}</strong>
-        {% if session_has('success_url') %}
-            <a href="{{ session('success_url') }}">
-        {% endif %}
-                {{ session('success') }}
-        {% if session_has('success_url') %}
-            </a>
+{% if session_has('success') or session_has('info') or session_has('warning') or session_has('error') %}
+    <div class="ff-toast-container" aria-live="polite" aria-atomic="true">
+        {# SUCCESS MESSAGE (ALWAYS SINGULAR) #}
+        {% if session_has('success') %}
+            <div class="alert alert-success alert-dismissible ff-toast ff-toast--success" role="alert" data-toast-autohide="5000">
+                <span class="material-icons-outlined ff-toast__icon" aria-hidden="true">check_circle</span>
+                <div class="ff-toast__body">
+                    <strong>{{ 'flash_success'|_ }}</strong>
+                    <div class="ff-toast__message">
+                        {% if session_has('success_url') %}
+                            <a href="{{ session('success_url') }}">{{ session('success') }}</a>
+                        {% else %}
+                            {{ session('success') }}
+                        {% endif %}
+                    </div>
+                </div>
+                <button type="button" class="close ff-toast__close" data-dismiss="alert" aria-label="{{ 'close'|_ }}">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
         {% endif %}
 
+        {# INFO MESSAGE (CAN BE MULTIPLE) #}
+        {% if session_has('info') %}
+            <div class="alert alert-info alert-dismissible ff-toast ff-toast--info" role="alert" data-toast-autohide="5000">
+                <span class="material-icons-outlined ff-toast__icon" aria-hidden="true">info</span>
+                <div class="ff-toast__body">
+                    {% if session('info') is iterable and session('info')|length > 1 %}
+                        <strong>{{ Lang.choice('firefly.flash_info_multiple', session('info')|length, {count: session('info')|length}) }}:</strong>
+                        <ul class="list-unstyled ff-toast__list">
+                            {% for inf in session('info') %}
+                                <li>{{ inf|raw }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% elseif session('info') is iterable and session('info')|length == 1 %}
+                        <strong>{{ 'flash_info'|_ }}:</strong>
+                        <div class="ff-toast__message">{{ session('info')[0]|raw }}</div>
+                    {% else %}
+                        <strong>{{ 'flash_info'|_ }}:</strong>
+                        <div class="ff-toast__message">
+                            {% if session_has('info_url') %}
+                                <a href="{{ session('info_url') }}">{{ session('info')|raw }}</a>
+                            {% else %}
+                                {{ session('info')|raw }}
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+                <button type="button" class="close ff-toast__close" data-dismiss="alert" aria-label="{{ 'close'|_ }}">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        {% endif %}
+
+        {# WARNING MESSAGE (ALWAYS SINGULAR) #}
+        {% if session_has('warning') %}
+            <div class="alert alert-warning alert-dismissible ff-toast ff-toast--warning" role="alert" data-toast-autohide="7000">
+                <span class="material-icons-outlined ff-toast__icon" aria-hidden="true">warning</span>
+                <div class="ff-toast__body">
+                    <strong>{{ 'flash_warning'|_ }}</strong>
+                    <div class="ff-toast__message">{{ session('warning') }}</div>
+                </div>
+                <button type="button" class="close ff-toast__close" data-dismiss="alert" aria-label="{{ 'close'|_ }}">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        {% endif %}
+
+        {# ERROR MESSAGE (CAN BE MULTIPLE) #}
+        {% if session_has('error') %}
+            <div class="alert alert-danger alert-dismissible ff-toast ff-toast--error" role="alert" data-toast-autohide="8000">
+                <span class="material-icons-outlined ff-toast__icon" aria-hidden="true">error_outline</span>
+                <div class="ff-toast__body">
+                    {% if session('error') is iterable and session('error')|length > 1 %}
+                        <strong>{{ Lang.choice('firefly.flash_error_multiple', session('error')|length, {count: session('error')|length}) }}:</strong>
+                        <ul class="list-unstyled ff-toast__list">
+                            {% for err in session('error') %}
+                                <li>{{ err }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% elseif session('error') is iterable and session('error')|length == 1 %}
+                        <strong>{{ 'flash_error'|_ }}</strong>
+                        <div class="ff-toast__message">{{ session('error')[0]|raw }}</div>
+                    {% else %}
+                        <strong>{{ 'flash_error'|_ }}</strong>
+                        <div class="ff-toast__message">{{ session('error')|raw }}</div>
+                    {% endif %}
+                </div>
+                <button type="button" class="close ff-toast__close" data-dismiss="alert" aria-label="{{ 'close'|_ }}">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        {% endif %}
     </div>
 {% endif %}
-
-{# INFO MESSAGE (CAN BE MULTIPLE) #}
-{% if session_has('info') %}
-    <div class="alert alert-info alert-dismissible" role="alert">
-        <button type="button" class="close" data-dismiss="alert">
-            <span>&times;</span><span class="sr-only">{{ 'close'|_ }}</span>
-        </button>
-
-        {# MULTIPLE INFO MESSAGE #}
-        {% if session('info') is iterable and session('info')|length > 1 %}
-            <strong>
-                {{ Lang.choice('firefly.flash_info_multiple', session('info')|length, {count: session('info')|length}) }}:</strong>
-            <ul class="list-unstyled">
-                {% for inf in session('info') %}
-                    <li>{{ inf|raw }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-        {# SET OF MULTIPLE INFO MESSAGES, BUT THERE IS JUST ONE #}
-        {% if session('info') is iterable and session('info')|length == 1 %}
-            <strong>{{ 'flash_info'|_ }}:</strong> {{ session('info')[0]|raw }}
-        {% endif %}
-        {# SINGLE INFO MESSAGE #}
-        {% if session('info') is not iterable %}
-            {% if session_has('info_url') %}
-                <a href="{{ session('info_url') }}">
-            {% endif %}
-            <strong>{{ 'flash_info'|_ }}:</strong> {{ session('info')|raw }}
-            {% if session_has('info_url') %}
-                </a>
-            {% endif %}
-        {% endif %}
-
-    </div>
-
-{% endif %}
-
-{# WARNING MESSAGE (ALWAYS SINGULAR) #}
-{% if session_has('warning') %}
-    <div class="alert alert-warning alert-dismissible" role="alert">
-        <button type="button" class="close" data-dismiss="alert">
-            <span>&times;</span><span class="sr-only">{{ 'close'|_ }}</span>
-        </button>
-        <strong>{{ 'flash_warning'|_ }}</strong> {{ session('warning') }}
-    </div>
-{% endif %}
-
-{# ERROR MESSAGE (CAN BE MULTIPLE) #}
-{% if session_has('error') %}
-    <div class="alert alert-danger alert-dismissible" role="alert">
-        <button type="button" class="close" data-dismiss="alert">
-            <span>&times;</span><span class="sr-only">{{ 'close'|_ }}</span>
-        </button>
-
-        {# MULTIPLE ERRORS (BAD) #}
-        {% if session('error') is iterable and session('error')|length > 1 %}
-            <strong>
-                {{ Lang.choice('firefly.flash_error_multiple', session('error')|length, {count: session('error')|length}) }}:
-            </strong>
-            <ul class="list-unstyled">
-                {% for err in session('error') %}
-                    <li>{{ err }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-
-        {# SET OF MULTIPLE ERRORS, BUT THERE IS JUST ONE #}
-        {% if session('error') is iterable and session('error')|length == 1 %}
-            <strong>{{ 'flash_error'|_ }}</strong>
-            {{ session('error')[0]|raw }}
-        {% endif %}
-
-        {# SINGLE ERROR #}
-        {% if session('error') is not iterable %}
-            <strong>{{ 'flash_error'|_ }}</strong> {{ session('error')|raw }}
-        {% endif %}
-
-    </div>
-{% endif %}
-

@@ -216,21 +216,13 @@ body.theme-liquid-glass .sidebar-menu > li > a:hover {
         margin: 0;
     }
 
-    body.theme-liquid-glass.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span:not(.pull-right),
-    body.theme-liquid-glass.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu {
-        background: var(--ip-prism-highlight), var(--ip-glass-menu-bg) !important;
+    body.theme-liquid-glass.sidebar-mini.sidebar-collapse .sidebar-menu > li > a[data-tooltip]:hover::after,
+    body.theme-liquid-glass.sidebar-mini.sidebar-collapse .sidebar-menu > li > a[data-tooltip]:focus-visible::after {
+        background: var(--ip-prism-highlight), var(--ip-glass-menu-bg);
         backdrop-filter: var(--ip-glass-blur-heavy);
         -webkit-backdrop-filter: var(--ip-glass-blur-heavy);
-        border: 1px solid var(--ip-border);
+        border-color: var(--ip-border);
         box-shadow: var(--ip-shadow-overlay);
-    }
-
-    body.theme-liquid-glass.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span:not(.pull-right) {
-        border-radius: 0 10px 10px 0;
-    }
-
-    body.theme-liquid-glass.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu {
-        border-radius: 0 12px 12px 12px;
     }
 }
 
@@ -409,4 +401,12 @@ body.theme-liquid-glass .btn:active {
     body.theme-liquid-glass .btn:active {
         transform: none !important;
     }
+}
+
+body.theme-liquid-glass .ff-toast.alert {
+    background: var(--ip-prism-highlight), var(--ip-glass-menu-bg);
+    backdrop-filter: var(--ip-glass-blur-heavy);
+    -webkit-backdrop-filter: var(--ip-glass-blur-heavy);
+    border-color: var(--ip-border);
+    box-shadow: var(--ip-shadow-overlay);
 }

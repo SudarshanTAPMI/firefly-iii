@@ -466,6 +466,38 @@ textarea:focus-visible,
 }
 .settings-nav a[aria-current] { box-shadow: inset 3px 0 var(--ip-accent); font-weight: 600; }
 
+.section-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ip-border);
+}
+
+.section-tabs a {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 8px;
+    color: var(--ip-fg-muted);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.section-tabs a:hover {
+    background: var(--ip-surface-raised);
+    color: var(--ip-fg);
+}
+
+.section-tabs a[aria-current] {
+    background: var(--ip-surface-raised);
+    color: var(--ip-fg);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--ip-accent);
+}
+
 @media (max-width: 767px) {
     .settings-shell { display: block; }
     .settings-nav {
@@ -482,9 +514,41 @@ textarea:focus-visible,
     border-right: 1px solid var(--ip-sidebar-border);
 }
 
+.skin-firefly-iii .sidebar-menu {
+    padding: 8px 0;
+}
+
+.skin-firefly-iii .sidebar-menu > li.header {
+    background: transparent;
+    color: var(--ip-fg-faint);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 18px 6px;
+    line-height: 1.4;
+}
+
+.skin-firefly-iii .sidebar-menu > li.sidebar-divider {
+    height: 1px;
+    margin: 10px 18px;
+    padding: 0;
+    background-color: var(--ip-sidebar-border);
+    list-style: none;
+}
+
 .skin-firefly-iii .sidebar-menu > li > a {
     color: var(--ip-fg-on-sidebar);
-    border-left: 2px solid transparent;
+    border-left: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+}
+
+body.skin-firefly-iii:not(.sidebar-collapse) .sidebar-menu > li > a {
+    border-radius: 10px;
+    margin: 2px 10px;
 }
 
 .skin-firefly-iii .sidebar-menu > li:hover > a,
@@ -492,7 +556,51 @@ textarea:focus-visible,
 .skin-firefly-iii .sidebar-menu > li.menu-open > a {
     background: var(--ip-sidebar-bg-active);
     color: var(--ip-fg-on-sidebar-strong);
-    border-left-color: var(--ip-sidebar-accent);
+}
+
+@media (min-width: 768px) {
+    body.sidebar-mini.sidebar-collapse .main-sidebar,
+    body.sidebar-mini.sidebar-collapse .sidebar-menu {
+        overflow: visible !important;
+    }
+
+    body.sidebar-mini:not(.sidebar-mini-expand-feature).sidebar-collapse .sidebar-menu > li:hover > a > span:not(.pull-right),
+    body.sidebar-mini:not(.sidebar-mini-expand-feature).sidebar-collapse .sidebar-menu > li:hover > .treeview-menu {
+        display: none !important;
+    }
+
+    body.skin-firefly-iii.sidebar-mini.sidebar-collapse .sidebar-menu > li > a {
+        position: relative;
+        display: block;
+        border-radius: 0;
+        margin: 0;
+        padding: 12px 5px 12px 15px;
+    }
+
+    body.skin-firefly-iii.sidebar-mini.sidebar-collapse .sidebar-menu > li > a[data-tooltip]:hover::after,
+    body.skin-firefly-iii.sidebar-mini.sidebar-collapse .sidebar-menu > li > a[data-tooltip]:focus-visible::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: calc(100% + 10px);
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: var(--ip-surface-raised);
+        color: var(--ip-fg);
+        border: 1px solid var(--ip-border-strong);
+        box-shadow: var(--ip-shadow-panel);
+        font-size: 12.5px;
+        font-weight: 500;
+        line-height: 1.3;
+        white-space: nowrap;
+        pointer-events: none;
+        z-index: 1050;
+    }
+
+    body.skin-firefly-iii.sidebar-mini.sidebar-collapse .sidebar-menu > li.sidebar-divider {
+        margin: 8px 12px;
+    }
 }
 
 .skin-firefly-iii .sidebar-menu .treeview-menu > li > a {
@@ -873,6 +981,97 @@ label {
 .alert-warning {
     background: var(--ip-info-tint);
     border-color: var(--ip-info);
+    color: var(--ip-fg);
+}
+
+@keyframes ffToastIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) translateX(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) translateX(0);
+    }
+}
+
+.ff-toast-container {
+    position: fixed;
+    top: 64px;
+    right: 20px;
+    z-index: 1080;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 380px;
+    width: calc(100vw - 32px);
+    pointer-events: none;
+}
+
+.ff-toast.alert {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--ip-surface-raised);
+    color: var(--ip-fg);
+    border: 1px solid var(--ip-border-strong);
+    border-left-width: 4px;
+    box-shadow: var(--ip-shadow-panel);
+    animation: ffToastIn 180ms ease-out;
+}
+
+.ff-toast.is-leaving {
+    opacity: 0;
+    transform: translateX(16px);
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.ff-toast--success.alert { border-left-color: var(--ip-positive); }
+.ff-toast--error.alert { border-left-color: var(--ip-negative); }
+.ff-toast--warning.alert,
+.ff-toast--info.alert { border-left-color: var(--ip-info); }
+
+.ff-toast__icon {
+    font-size: 20px;
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+.ff-toast--success .ff-toast__icon { color: var(--ip-positive); }
+.ff-toast--error .ff-toast__icon { color: var(--ip-negative); }
+.ff-toast--warning .ff-toast__icon,
+.ff-toast--info .ff-toast__icon { color: var(--ip-info); }
+
+.ff-toast__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.ff-toast__message,
+.ff-toast__list {
+    margin-top: 2px;
+    margin-bottom: 0;
+    color: var(--ip-fg-muted);
+    word-break: break-word;
+}
+
+.ff-toast .ff-toast__close {
+    position: static;
+    flex-shrink: 0;
+    margin-left: 4px;
+    color: var(--ip-fg-muted);
+    opacity: 0.75;
+    line-height: 1;
+}
+
+.ff-toast .ff-toast__close:hover {
+    opacity: 1;
     color: var(--ip-fg);
 }
 

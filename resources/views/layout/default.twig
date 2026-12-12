@@ -271,6 +271,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                 <div class="settings-shell">
                     {% include 'partials.settings-nav' %}
                     <div class="settings-shell__content">
+            {% else %}
+                {% include 'partials.section-tabs' %}
             {% endif %}
             {% block content %}{% endblock %}
             {% if showSettingsNav %}</div></div>{% endif %}
