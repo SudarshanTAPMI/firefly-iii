@@ -803,6 +803,7 @@ export default {
         },
         submit: function (e) {
             // console.log('Submit!');
+            this.success_message = '';
             let button = $('#submitButton');
             button.prop("disabled", true);
 

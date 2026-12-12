@@ -66,6 +66,7 @@
     <link href="v1/css/instrument-panel-glass.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css" nonce="{{ JS_NONCE }}">
     <link href="v1/css/instrument-panel-glass-dark.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css"
           nonce="{{ JS_NONCE }}" data-theme="dark" media="{{ darkMedia }}">
+    <link href="v1/css/settings-pages.css?v={{ FF_VERSION }}" rel="stylesheet" type="text/css" nonce="{{ JS_NONCE }}">
 
     {# Extra CSS for the demo: #}
     {% if not shownDemo %}
@@ -87,7 +88,9 @@
     {% include 'partials.favicons' %}
 
 </head>
-<body class="skin-firefly-iii sidebar-mini hold-transition fixed {% block body_class %}{% endblock %}{% if sidebarCollapse %} sidebar-collapse{% endif %}{% if liquidGlass %} theme-liquid-glass{% endif %}">
+{% set settingsSection = Route.getCurrentRoute.getName|split('.')|first %}
+{% set showSettingsNav = settingsSection in ['profile', 'preferences', 'currencies', 'exchange-rates', 'settings', 'export'] %}
+<body class="skin-firefly-iii sidebar-mini hold-transition fixed {% block body_class %}{% endblock %}{% if showSettingsNav %} settings-page{% endif %}{% if sidebarCollapse %} sidebar-collapse{% endif %}{% if liquidGlass %} theme-liquid-glass{% endif %}">
 <a class="skip-to-content" href="#main-content">{{ 'skip_to_content'|_ }}</a>
 <!--
 THESIS: financial data as an operator's instrument panel, not a consumer budgeting toy -- refuses the soft-gradient fintech-app default this category always ships.
@@ -265,8 +268,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
             {% include('partials.flashes') %}
 
-            {% set settingsSection = Route.getCurrentRoute.getName|split('.')|first %}
-            {% set showSettingsNav = settingsSection in ['profile', 'preferences', 'currencies', 'exchange-rates', 'settings', 'export'] %}
             {% if showSettingsNav %}
                 <div class="settings-shell">
                     {% include 'partials.settings-nav' %}

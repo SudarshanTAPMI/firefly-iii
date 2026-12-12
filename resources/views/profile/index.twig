@@ -8,7 +8,6 @@
 {% endblock %}
 
 {% block page_header %}
-    <div class="profile-breadcrumb">{{ 'profile_settings'|_ }} <span class="material-icons-outlined" aria-hidden="true">chevron_right</span> {{ 'profile'|_ }}</div>
     <div class="profile-heading">
         <div class="profile-avatar" aria-hidden="true"><span class="material-icons-outlined">person_outline</span></div>
         <div>
@@ -293,17 +292,6 @@
         var deleteAPIRoute = '{{ route('api.v1.data.destroy') }}';
         var confirmText = '{{ trans('firefly.are_you_sure')|escape('js') }}';
         $(document).ready(function () {
-            // Keep the sticky tabs below the fixed header, including its mobile layout.
-            var header = document.querySelector('.main-header');
-            function updateProfileTabOffset() {
-                document.documentElement.style.setProperty('--profile-tab-offset', header.getBoundingClientRect().height + 'px');
-            }
-            updateProfileTabOffset();
-            if (window.ResizeObserver) {
-                new ResizeObserver(updateProfileTabOffset).observe(header);
-            } else {
-                window.addEventListener('resize', updateProfileTabOffset);
-            }
             $('.confirm').on('click', function (e) {
                 if(!confirm(confirmText)) {
                     return false;

@@ -397,6 +397,7 @@ let transactions = function () {
                 this.notifications.success.show = true;
                 this.notifications.success.url = 'transactions/show/' + this.groupProperties.id;
                 this.notifications.success.text = i18next.t('firefly.updated_journal_js', {description: this.groupProperties.title});
+                window.dispatchEvent(new CustomEvent('success-toast-refresh'));
                 return;
             }
             window.location = 'transactions/show/' + this.groupProperties.id + '?transaction_group_id=' + this.groupProperties.id + '&message=updated';

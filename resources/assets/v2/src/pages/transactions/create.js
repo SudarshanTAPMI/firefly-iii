@@ -433,6 +433,7 @@ let transactions = function () {
                     description: this.groupProperties.title,
                     interpolation: {escapeValue: false}
                 });
+                window.dispatchEvent(new CustomEvent('success-toast-refresh'));
                 this.formStates.isSubmitting = false;
                 // reset group title again
                 this.groupProperties.title = null;

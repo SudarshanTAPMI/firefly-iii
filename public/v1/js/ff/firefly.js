@@ -250,34 +250,79 @@ $(function () {
         });
     });
 
-    // Auto-dismiss flash toasts after their timeout (pausing while hovered).
+    // Keep success toasts visible while either the pointer or focus is inside.
+    function autoDismissToast($toast, delay, dismiss) {
+        var timer = null;
+        var hovered = false;
+        var focused = false;
+        function pauseTimer() {
+            clearTimeout(timer);
+            timer = null;
+        }
+        function startTimer() {
+            pauseTimer();
+            if (!hovered && !focused) {
+                timer = setTimeout(dismiss, delay);
+            }
+        }
+        $toast.on('mouseenter', function () {
+            hovered = true;
+            pauseTimer();
+        }).on('mouseleave', function () {
+            hovered = false;
+            startTimer();
+        }).on('focusin', function () {
+            focused = true;
+            pauseTimer();
+        }).on('focusout', function (event) {
+            if (!this.contains(event.relatedTarget)) {
+                focused = false;
+                startTimer();
+            }
+        });
+        startTimer();
+    }
+
+    // Auto-dismiss flash toasts after their timeout.
     $('.ff-toast[data-toast-autohide]').each(function () {
         var $toast = $(this);
         var delay = parseInt($toast.attr('data-toast-autohide'), 10);
         if (!delay) {
             return;
         }
-        var timer = null;
-        var startTimer = function () {
-            timer = setTimeout(function () {
-                $toast.addClass('is-leaving');
-                setTimeout(function () {
-                    $toast.alert('close');
-                }, 180);
-            }, delay);
-        };
-        $toast.on('mouseenter', function () {
-            if (timer) {
-                clearTimeout(timer);
-                timer = null;
+        autoDismissToast($toast, delay, function () {
+            $toast.addClass('is-leaving');
+            setTimeout(function () {
+                $toast.alert('close');
+            }, 180);
+        });
+    });
+
+    // Vue forms insert feedback after page load. Keep the Vue-owned element in
+    // place, but present it as a toast; errors remain until dismissed.
+    function prepareFormToasts(root) {
+        $(root).find('.alert.alert-dismissible').addBack('.alert.alert-dismissible').filter(function () {
+            return $(this).closest('form').length > 0;
+        }).each(function () {
+            var toast = this;
+            if (toast.dataset.ffToastReady || (!toast.classList.contains('alert-success') && !toast.classList.contains('alert-danger'))) {
+                return;
             }
-        }).on('mouseleave', function () {
-            if (!timer) {
-                startTimer();
+            toast.dataset.ffToastReady = 'true';
+            toast.classList.add('ff-form-toast');
+            if (toast.classList.contains('alert-success')) {
+                autoDismissToast($(toast), 3000, function () { toast.style.display = 'none'; });
             }
         });
-        startTimer();
-    });
+    }
+    prepareFormToasts(document);
+    new MutationObserver(function (records) {
+        records.forEach(function (record) {
+            Array.prototype.forEach.call(record.addedNodes, function (node) {
+                if (node.nodeType === 1) { prepareFormToasts(node); }
+            });
+        });
+    }).observe(document.getElementById('app'), {childList: true, subtree: true});
 
     // build the data range:
     $('#daterange').text(dateRangeMeta.title).daterangepicker(

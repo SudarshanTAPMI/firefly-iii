@@ -494,6 +494,7 @@ export default {
         // submit transaction
         submit(e) {
             // console.log('Now in submit()');
+            this.success_message = '';
             const uri = './api/v1/transactions?_token=' + document.head.querySelector('meta[name="csrf-token"]').content;
             const data = this.convertData();
 

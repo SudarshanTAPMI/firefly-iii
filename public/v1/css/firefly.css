@@ -349,18 +349,10 @@ span.twitter-typeahead {
     overflow: visible;
 }
 
-/*
- * Page title + breadcrumb (applies app-wide): stays visible while the page below it scrolls.
- * Selector needs to match ".skin-firefly-iii .content-header" in specificity: the light skin
- * stylesheet sets that background to transparent, which would otherwise win the cascade over
- * a plain ".content-header" rule despite this file loading later. `inherit` (rather than a
- * hardcoded colour) keeps this correct in both the light and dark skin, since .content-header
- * is a direct child of .content-wrapper, which both skins already colour correctly.
- */
+/* Page titles and their actions scroll with the content beneath the fixed navigation. */
 .skin-firefly-iii .content-header {
-    position: sticky;
-    top: 50px; /* height of the fixed .main-header, see layout/default.twig */
-    z-index: 30;
+    position: relative;
+    top: auto;
     background-color: inherit;
 }
 
@@ -378,25 +370,22 @@ span.twitter-typeahead {
 
 /*
  * Currencies overview table: a genuine bounded viewport with its own scrollbar, not page
- * content that happens to contain rows. Sticky (pinned flush under .content-header) with a
- * max-height that fills the rest of the viewport -- both driven by .content-header's actual
- * rendered height, which varies (text wrap, viewport width), so they're kept in sync by JS
- * (ff/currencies/index.js) rather than guessed as hardcoded values. overflow-y:auto makes this
+ * content that happens to contain rows. Sticky below the main navigation with a max-height
+ * that fills the remaining viewport. overflow-y:auto makes this
  * the scrolling ancestor for the sticky <thead> below, and gives it its own internal scrollbar
  * -- once its rows are exhausted, native browser scroll-chaining hands scrolling back to the
  * page, no extra wiring needed.
  */
 .currencies-table-viewport {
     position: sticky;
-    top: 50px; /* overridden by JS once .content-header is measured */
+    top: 50px; /* adjusted for the main navigation by JS */
     max-height: calc(100vh - 50px - 20px); /* overridden by JS */
     overflow-y: auto;
 }
 
 /*
  * Sticky *within* .currencies-table-viewport (its nearest scrolling ancestor) rather than the
- * page -- top:0 is all this needs, since the container above already accounts for
- * .content-header's height. No per-element pixel offset to keep in sync.
+ * page -- top:0 is all this needs inside the scroll viewport.
  */
 .currencies-table thead th {
     position: sticky;
