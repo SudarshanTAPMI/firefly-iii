@@ -154,6 +154,11 @@ body.theme-liquid-glass .main-header .navbar .sidebar-toggle,
 body.theme-liquid-glass .main-header .navbar .nav > li > a,
 body.theme-liquid-glass .appearance-menu__trigger,
 body.theme-liquid-glass .header-date-range > span { color: var(--ip-glass-nav-fg) !important; }
+body.theme-liquid-glass .appearance-menu__trigger,
+body.theme-liquid-glass .header-date-range > span,
+body.theme-liquid-glass .main-header .navbar .user-menu > .dropdown-toggle {
+    border-radius: 12px;
+}
 body.theme-liquid-glass .main-header .navbar .sidebar-toggle:hover,
 body.theme-liquid-glass .main-header .navbar .nav > li > a:hover,
 body.theme-liquid-glass .main-header .navbar .nav > li > a:focus,
@@ -180,6 +185,7 @@ body.theme-liquid-glass .main-sidebar::before {
     inset: 0;
     z-index: -1;
     pointer-events: none;
+    border-radius: inherit;
     background: var(--ip-glass-header-sheen), var(--ip-sidebar-bg);
     backdrop-filter: blur(12px) saturate(175%);
     -webkit-backdrop-filter: blur(12px) saturate(175%);

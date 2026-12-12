@@ -1,0 +1,115 @@
+/* Shared settings surfaces follow the profile page's spacing and controls. */
+.settings-page:not(.profile-settings-page) .content-header,
+.settings-page:not(.profile-settings-page) .content {
+    padding: 24px 40px;
+}
+
+.settings-page-heading {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-height: 72px;
+    padding-right: 180px;
+}
+.settings-page-heading__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 72px;
+    height: 72px;
+    border: 1px solid var(--ip-border);
+    border-radius: 50%;
+    background: var(--ip-surface-raised);
+    color: var(--ip-fg);
+}
+.settings-page-heading__icon .material-icons-outlined,
+.settings-page-heading__icon .fa { font-size: 36px; }
+.settings-page-heading__text { min-width: 0; }
+.settings-page:not(.profile-settings-page) .settings-page-heading h1 {
+    margin: 0 0 6px;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -.7px;
+    overflow-wrap: anywhere;
+}
+.settings-page-heading p { margin: 0; color: var(--ip-fg-muted); overflow-wrap: anywhere; }
+.settings-page:not(.profile-settings-page) .content-header-actions { top: 40px; right: 40px; }
+
+.settings-page .settings-shell .box,
+.settings-page .preferences-box {
+    border: 1px solid var(--ip-border);
+    border-radius: 12px;
+    background: var(--ip-surface);
+    box-shadow: none;
+}
+
+.settings-page .preferences-box {
+    padding: 18px;
+    margin: 0 0 12px;
+}
+
+.settings-page .preferences-box h3 {
+    margin-top: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ip-fg);
+}
+
+.settings-page .preferences-box .text-info { color: var(--ip-fg-muted); }
+.settings-page .settings-shell .form-control { border-radius: 9px; }
+
+.settings-page .nav-tabs-custom {
+    background: transparent;
+    box-shadow: none;
+}
+body.theme-liquid-glass.settings-page .nav-tabs-custom {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.settings-page .nav-tabs-custom > .nav-tabs {
+    display: flex;
+    align-items: center;
+    min-height: 63px;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 10px 0;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--ip-border);
+}
+.settings-page .nav-tabs-custom > .nav-tabs > li {
+    flex-shrink: 0;
+    margin: 0;
+    border: 0;
+}
+.settings-page .nav-tabs-custom > .nav-tabs > li > a {
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--ip-fg-muted);
+    background: transparent;
+}
+.settings-page .nav-tabs-custom > .nav-tabs > li.active > a,
+.settings-page .nav-tabs-custom > .nav-tabs > li > a:hover,
+.settings-page .nav-tabs-custom > .nav-tabs > li > a:focus {
+    color: var(--ip-fg);
+    background: var(--ip-surface-raised);
+    border-color: transparent;
+}
+.settings-page .nav-tabs-custom > .tab-content { padding: 0; background: transparent; }
+
+@media (max-width: 991px) {
+    .settings-page:not(.profile-settings-page) .content-header,
+    .settings-page:not(.profile-settings-page) .content { padding-left: 24px; padding-right: 24px; }
+}
+@media (max-width: 767px) {
+    .settings-page:not(.profile-settings-page) .content-header,
+    .settings-page:not(.profile-settings-page) .content { padding-left: 16px; padding-right: 16px; }
+    .settings-page-heading { min-height: 54px; gap: 14px; padding-right: 0; flex-wrap: wrap; }
+    .settings-page-heading__icon { flex-basis: 54px; height: 54px; }
+    .settings-page-heading__icon .material-icons-outlined,
+    .settings-page-heading__icon .fa { font-size: 27px; }
+    .settings-page:not(.profile-settings-page) .settings-page-heading h1 { font-size: 26px; }
+    .settings-page:not(.profile-settings-page) .content-header-actions { position: static; display: inline-flex; margin: 16px 0 0 68px; }
+}

@@ -3,61 +3,10 @@
     background: var(--ip-surface);
 }
 
-/* Keep the profile heading, tabs and footer in place while the active panel scrolls. */
-.profile-settings-page .content-wrapper {
-    height: calc(100vh - 52px);
-    min-height: 0 !important;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-.profile-settings-page .content {
-    width: 100%;
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding-bottom: 0;
-}
-.profile-settings-page .content > .row,
-.profile-settings-page .settings-shell__content,
-.profile-settings-page .settings-shell__content > .row,
-.profile-settings-page .profile-settings {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-}
-.profile-settings-page .settings-shell {
-    flex: 1;
-    min-height: 0;
-    align-items: stretch;
-}
-.profile-settings-page .tab-content {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding-bottom: 16px;
-}
-.profile-settings-page .main-footer {
-    position: fixed;
-    bottom: 0;
-    right: 0;
-    left: 230px;
-    margin-left: 0;
-    z-index: 101;
-}
-.profile-settings-page.sidebar-collapse .main-footer { left: 50px; }
-@media (max-width: 767px) {
-    .profile-settings-page .main-footer,
-    .profile-settings-page.sidebar-collapse .main-footer { left: 0; }
-}
-
 .profile-settings-page .content-header,
 .profile-settings-page .content {
-    max-width: 1440px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     padding: 24px 40px;
 }
 
@@ -69,18 +18,7 @@
     padding-bottom: 24px;
     background: var(--ip-surface);
 }
-.profile-settings-page .content { padding-bottom: 0; }
 
-.profile-breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    color: var(--ip-fg-muted);
-    font-size: 13px;
-    margin-bottom: 24px;
-}
-
-.profile-breadcrumb .material-icons-outlined { font-size: 16px; }
 .profile-heading { display: flex; align-items: center; gap: 22px; }
 .profile-avatar {
     width: 72px;
@@ -103,10 +41,12 @@
     top: auto;
     flex: none;
     z-index: 100;
-    background: var(--ip-surface);
+    background: transparent;
     display: flex;
+    align-items: center;
+    min-height: 63px;
     gap: 14px;
-    border-bottom: 1px solid var(--ip-border);
+    border: 0;
     padding: 10px 0;
     margin-bottom: 24px;
     overflow-x: auto;
@@ -182,6 +122,68 @@
 .profile-setting-danger h2, .profile-setting-danger .profile-setting-icon,
 .profile-setting-danger .btn-default { color: var(--ip-negative); }
 .profile-setting-danger .btn-default { background: var(--ip-surface); border-color: var(--ip-negative); }
+
+/* Separate destructive actions into readable, individually selectable controls. */
+.profile-settings #delete .box {
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid var(--ip-border);
+    border-radius: 14px;
+    background: var(--ip-surface);
+    box-shadow: none;
+}
+.profile-settings #delete .box-header {
+    padding: 18px 20px 12px;
+    border: 0;
+}
+.profile-settings #delete .box-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ip-fg);
+}
+.profile-settings #delete .box-body { padding: 0 20px 20px; }
+.profile-settings #delete .box-body > .col-lg-12 { float: none; width: auto; padding: 0; }
+.profile-settings #delete .box-body p {
+    max-width: 78ch;
+    margin: 0 0 14px;
+    line-height: 1.55;
+    color: var(--ip-fg-muted);
+}
+.profile-settings #delete .box-body h4 {
+    margin: 24px 0 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--ip-border);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ip-fg);
+}
+.profile-settings #delete .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    float: none;
+}
+.profile-settings #delete .confirm.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    float: none;
+    min-height: 40px;
+    margin: 0;
+    padding: 9px 14px;
+    border: 1px solid var(--ip-negative);
+    border-radius: 9px;
+    background: var(--ip-surface-raised);
+    color: var(--ip-negative);
+    font-weight: 600;
+    white-space: normal;
+    text-align: left;
+}
+.profile-settings #delete .confirm.btn-warning { border-color: var(--ip-accent); color: var(--ip-fg); }
+.profile-settings #delete .confirm.btn:hover { background: var(--ip-negative-tint); }
+.profile-settings #delete .confirm.btn-warning:hover { background: var(--ip-surface); }
+.profile-settings #delete .confirm .material-icons-outlined { font-size: 19px; }
+.profile-settings #delete .text-danger { color: var(--ip-negative) !important; font-style: normal; }
 
 @media (max-width: 1100px) {
     .profile-settings-page .content-header, .profile-settings-page .content { padding-left: 24px; padding-right: 24px; }

@@ -1,3 +1,18 @@
+{% if showSettingsNav %}
+<div class="settings-page-heading">
+    <div class="settings-page-heading__icon" aria-hidden="true">
+        {% if mainTitleIcon starts with 'fa-' %}
+            <span class="fa {{ mainTitleIcon }}"></span>
+        {% else %}
+            <span class="material-icons-outlined">{{ mainTitleIcon|default('settings') }}</span>
+        {% endif %}
+    </div>
+    <div class="settings-page-heading__text">
+        <h1>{{ title }}</h1>
+        {% if subTitle %}<p id="subTitle">{{ subTitle }}</p>{% endif %}
+    </div>
+</div>
+{% else %}
 <h1>
     {% if mainTitleIcon %}
         {% if mainTitleIcon starts with 'fa-' %}
@@ -20,3 +35,4 @@
         </small>
     {% endif %}
 </h1>
+{% endif %}

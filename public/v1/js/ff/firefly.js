@@ -266,18 +266,44 @@ $(function () {
                 }, 180);
             }, delay);
         };
-        $toast.on('mouseenter', function () {
+        $toast.on('mouseenter focusin', function () {
             if (timer) {
                 clearTimeout(timer);
                 timer = null;
             }
-        }).on('mouseleave', function () {
+        }).on('mouseleave focusout', function () {
             if (!timer) {
                 startTimer();
             }
         });
         startTimer();
     });
+
+    // Vue forms insert feedback after page load. Keep the Vue-owned element in
+    // place, but present it as a toast; errors remain until dismissed.
+    function prepareFormToasts(root) {
+        $(root).find('form .alert.alert-dismissible').addBack('form .alert.alert-dismissible').each(function () {
+            var toast = this;
+            if (toast.dataset.ffToastReady || (!toast.classList.contains('alert-success') && !toast.classList.contains('alert-danger'))) {
+                return;
+            }
+            toast.dataset.ffToastReady = 'true';
+            toast.classList.add('ff-form-toast');
+            if (toast.classList.contains('alert-success')) {
+                var timer = setTimeout(function () { toast.style.display = 'none'; }, 3000);
+                $(toast).on('mouseenter focusin', function () { clearTimeout(timer); })
+                    .on('mouseleave focusout', function () { clearTimeout(timer); timer = setTimeout(function () { toast.style.display = 'none'; }, 3000); });
+            }
+        });
+    }
+    prepareFormToasts(document);
+    new MutationObserver(function (records) {
+        records.forEach(function (record) {
+            Array.prototype.forEach.call(record.addedNodes, function (node) {
+                if (node.nodeType === 1) { prepareFormToasts(node); }
+            });
+        });
+    }).observe(document.getElementById('app'), {childList: true, subtree: true});
 
     // build the data range:
     $('#daterange').text(dateRangeMeta.title).daterangepicker(

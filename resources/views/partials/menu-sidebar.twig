@@ -69,7 +69,7 @@
     <li class="sidebar-divider" role="separator"></li>
 
     <li class="{{ activeRoutePartial('preferences') }} {{ activeRoutePartial('profile') }} {{ activeRoutePartial('currencies') }} {{ activeRoutePartial('exchange-rates') }} {{ activeRoutePartial('export') }} {{ activeRoutePartial('settings') }}">
-        <a href="{{ route('preferences.index') }}" data-tooltip="{{ 'profile_settings'|_ }}" aria-label="{{ 'profile_settings'|_ }}">
+        <a href="{{ route('profile.index') }}" data-tooltip="{{ 'profile_settings'|_ }}" aria-label="{{ 'profile_settings'|_ }}">
             <em class="material-icons-outlined">settings</em>
             <span>{{ 'profile_settings'|_ }}</span>
         </a>

@@ -19,7 +19,7 @@
     <div class="ff-toast-container" aria-live="polite" aria-atomic="true">
         {# SUCCESS MESSAGE (ALWAYS SINGULAR) #}
         {% if session_has('success') %}
-            <div class="alert alert-success alert-dismissible ff-toast ff-toast--success" role="alert" data-toast-autohide="5000">
+            <div class="alert alert-success alert-dismissible ff-toast ff-toast--success" role="alert" data-toast-autohide="3000">
                 <span class="material-icons-outlined ff-toast__icon" aria-hidden="true">check_circle</span>
                 <div class="ff-toast__body">
                     <strong>{{ 'flash_success'|_ }}</strong>

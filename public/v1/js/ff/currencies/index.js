@@ -30,19 +30,11 @@ $(function () {
 });
 
 /**
- * Positions and sizes the table's own scroll viewport: pinned flush against the bottom of the
- * sticky .content-header (zero gap -- the table header reads as the table's own top boundary,
- * not a strip floating above it), with a max-height that fills the rest of the viewport so the
- * table gets its own internal scrollbar instead of growing the page.
- *
- * Both numbers depend on .content-header's actual rendered height, which varies (text wraps,
- * viewport width changes), so they're measured rather than hardcoded. The <thead> itself needs
- * no offset of its own any more -- it's sticky at top:0 relative to this container, which the
- * browser handles natively regardless of where the container ends up on the page.
+ * Keep the table viewport below the fixed navigation as the page title scrolls away.
  */
 function syncStickyOffsets() {
     "use strict";
-    var mainHeaderHeight = 50; // .main-header, fixed height set in layout/default.twig
+    var mainHeaderHeight = $('.main-header').outerHeight() || 50;
     var bottomMargin = 20; // breathing room between the viewport's bottom edge and the window
     var $viewport = $('.currencies-table-viewport');
 
@@ -50,7 +42,7 @@ function syncStickyOffsets() {
         return;
     }
 
-    var top = mainHeaderHeight + $('.content-header').outerHeight();
+    var top = mainHeaderHeight;
 
     $viewport.css({
         top: top + 'px',
