@@ -250,33 +250,52 @@ $(function () {
         });
     });
 
-    // Auto-dismiss flash toasts after their timeout (pausing while hovered).
+    // Keep success toasts visible while either the pointer or focus is inside.
+    function autoDismissToast($toast, delay, dismiss) {
+        var timer = null;
+        var hovered = false;
+        var focused = false;
+        function pauseTimer() {
+            clearTimeout(timer);
+            timer = null;
+        }
+        function startTimer() {
+            pauseTimer();
+            if (!hovered && !focused) {
+                timer = setTimeout(dismiss, delay);
+            }
+        }
+        $toast.on('mouseenter', function () {
+            hovered = true;
+            pauseTimer();
+        }).on('mouseleave', function () {
+            hovered = false;
+            startTimer();
+        }).on('focusin', function () {
+            focused = true;
+            pauseTimer();
+        }).on('focusout', function (event) {
+            if (!this.contains(event.relatedTarget)) {
+                focused = false;
+                startTimer();
+            }
+        });
+        startTimer();
+    }
+
+    // Auto-dismiss flash toasts after their timeout.
     $('.ff-toast[data-toast-autohide]').each(function () {
         var $toast = $(this);
         var delay = parseInt($toast.attr('data-toast-autohide'), 10);
         if (!delay) {
             return;
         }
-        var timer = null;
-        var startTimer = function () {
-            timer = setTimeout(function () {
-                $toast.addClass('is-leaving');
-                setTimeout(function () {
-                    $toast.alert('close');
-                }, 180);
-            }, delay);
-        };
-        $toast.on('mouseenter focusin', function () {
-            if (timer) {
-                clearTimeout(timer);
-                timer = null;
-            }
-        }).on('mouseleave focusout', function () {
-            if (!timer) {
-                startTimer();
-            }
+        autoDismissToast($toast, delay, function () {
+            $toast.addClass('is-leaving');
+            setTimeout(function () {
+                $toast.alert('close');
+            }, 180);
         });
-        startTimer();
     });
 
     // Vue forms insert feedback after page load. Keep the Vue-owned element in
@@ -292,9 +311,7 @@ $(function () {
             toast.dataset.ffToastReady = 'true';
             toast.classList.add('ff-form-toast');
             if (toast.classList.contains('alert-success')) {
-                var timer = setTimeout(function () { toast.style.display = 'none'; }, 3000);
-                $(toast).on('mouseenter focusin', function () { clearTimeout(timer); })
-                    .on('mouseleave focusout', function () { clearTimeout(timer); timer = setTimeout(function () { toast.style.display = 'none'; }, 3000); });
+                autoDismissToast($(toast), 3000, function () { toast.style.display = 'none'; });
             }
         });
     }
