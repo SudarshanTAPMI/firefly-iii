@@ -3,6 +3,7 @@
     <template x-if="notifications.success.show">
         <div class="ff-v2-toast" role="status"
              x-data="{ timer: null, hovered: false, focused: false, init() { this.startTimer() }, startTimer() { clearTimeout(this.timer); if (!this.hovered && !this.focused) this.timer = setTimeout(() => notifications.success.show = false, 3000) }, pauseTimer() { clearTimeout(this.timer) }, destroy() { clearTimeout(this.timer) } }"
+             @success-toast-refresh.window="startTimer()"
              @mouseenter="hovered = true; pauseTimer()" @mouseleave="hovered = false; startTimer()"
              @focusin="focused = true; pauseTimer()" @focusout="if (!$el.contains($event.relatedTarget)) { focused = false; startTimer() }">
             <span class="material-icons-outlined ff-v2-toast__icon ff-v2-toast__icon--success" aria-hidden="true">check</span>
