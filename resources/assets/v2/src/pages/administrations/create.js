@@ -60,6 +60,7 @@ let administrations = function () {
 
         pageProperties: {},
         submitForm() {
+            this.notifications.success.show = false;
             this.errors.title = [];
             (new Post()).post({title: this.title}).then(response => {
                 if (this.formStates.returnHereButton) {

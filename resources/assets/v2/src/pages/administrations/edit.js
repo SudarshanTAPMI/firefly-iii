@@ -63,6 +63,7 @@ let administrations = function () {
 
         pageProperties: {},
         submitForm() {
+            this.notifications.success.show = false;
             (new Put()).put({title: this.title}, {id: this.id}).then(response => {
                 if (this.formStates.returnHereButton) {
                     this.notifications.success.show = true;

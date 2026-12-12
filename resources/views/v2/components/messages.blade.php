@@ -1,7 +1,7 @@
 <link href="v1/css/toast-v2.css?v={{ $FF_VERSION }}" rel="stylesheet">
 <div class="ff-v2-toasts" aria-live="polite">
     <template x-if="notifications.success.show">
-        <div class="ff-v2-toast" role="status" x-init="setTimeout(() => notifications.success.show = false, 3000)">
+        <div class="ff-v2-toast" role="status" x-data="{ timer: null, init() { this.timer = setTimeout(() => notifications.success.show = false, 3000) }, destroy() { clearTimeout(this.timer) } }">
             <span class="material-icons-outlined ff-v2-toast__icon ff-v2-toast__icon--success" aria-hidden="true">check</span>
             <div class="ff-v2-toast__body">
                 <strong>{{ __('firefly.flash_success') }}</strong>
