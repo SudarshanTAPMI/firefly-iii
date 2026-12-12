@@ -73,6 +73,10 @@ class IndexController extends Controller
      */
     public function index(Request $request, string $objectType, ?Carbon $start = null, ?Carbon $end = null)
     {
+        if ('all' === $objectType) {
+            return redirect()->route('transactions.index', ['withdrawal']);
+        }
+
         if ('transfers' === $objectType) {
             $objectType = 'transfer';
         }

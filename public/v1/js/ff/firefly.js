@@ -220,6 +220,16 @@ $(function () {
         return false;
     });
 
+    // Disable AdminLTE PushMenu's automatic expand-on-hover when .fixed + .sidebar-mini
+    // are both present; keep the collapsed icon rail fixed and rely on tooltips instead.
+    if ($.fn.pushMenu && $.fn.pushMenu.Constructor) {
+        $.fn.pushMenu.Constructor.prototype.expandOnHover = function () {};
+    }
+    $(window).on('load', function () {
+        $('.main-sidebar').off('mouseenter mouseleave');
+        $('body').removeClass('sidebar-mini-expand-feature sidebar-expanded-on-hover');
+    });
+
     // Sidebar collapse/expand: AdminLTE's own PushMenu plugin only ever toggles
     // .sidebar-collapse on <body> for the current page -- it has no concept of
     // "remember this across navigation". These two custom events (collapsed.pushMenu /
@@ -238,6 +248,35 @@ $(function () {
         }).fail(function () {
             console.error('Could not save sidebar state');
         });
+    });
+
+    // Auto-dismiss flash toasts after their timeout (pausing while hovered).
+    $('.ff-toast[data-toast-autohide]').each(function () {
+        var $toast = $(this);
+        var delay = parseInt($toast.attr('data-toast-autohide'), 10);
+        if (!delay) {
+            return;
+        }
+        var timer = null;
+        var startTimer = function () {
+            timer = setTimeout(function () {
+                $toast.addClass('is-leaving');
+                setTimeout(function () {
+                    $toast.alert('close');
+                }, 180);
+            }, delay);
+        };
+        $toast.on('mouseenter', function () {
+            if (timer) {
+                clearTimeout(timer);
+                timer = null;
+            }
+        }).on('mouseleave', function () {
+            if (!timer) {
+                startTimer();
+            }
+        });
+        startTimer();
     });
 
     // build the data range:

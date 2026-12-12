@@ -2954,4 +2954,11 @@ return [
     // dashboard
     'enable_auto_convert'                => 'Enable currency conversion',
     'disable_auto_convert'               => 'Disable currency conversion',
+
+    // sidebar
+    'sidebar_planning'                   => 'PLANNING',
+    'sidebar_manage'                     => 'MANAGE',
+    'savings_goals'                      => 'Savings goals',
+    'analytics'                          => 'Analytics',
+    'categories_and_tags'                => 'Categories & tags',
 ];

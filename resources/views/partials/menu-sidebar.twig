@@ -1,196 +1,77 @@
 <ul class="sidebar-menu" data-widget="tree">
     <li class="{{ activeRouteStrict('index') }}">
-        <a href="{{ route('index') }}">
-            <em class="material-icons-outlined">dashboard</em>
-            <span>{{ 'dashboard'|_ }}</span>
+        <a href="{{ route('index') }}" data-tooltip="{{ 'overview'|_ }}" aria-label="{{ 'overview'|_ }}">
+            <em class="material-icons-outlined">grid_view</em>
+            <span>{{ 'overview'|_ }}</span>
         </a>
     </li>
 
-    <li class="{{ activeRouteStrict('search.index') }} visible-xs hidden-sm hidden-md hidden-lg">
-        <a href="{{ route('search.index') }}">
-            <em class="material-icons-outlined">search</em>
-            <span>{{ 'search'|_ }}</span>
+    <li class="{{ activeRoutePartial('transactions') }}" id="transaction-menu">
+        <a href="{{ route('transactions.index', ['withdrawal']) }}" data-tooltip="{{ 'transactions'|_ }}" aria-label="{{ 'transactions'|_ }}">
+            <em class="material-icons-outlined">sync_alt</em>
+            <span>{{ 'transactions'|_ }}</span>
         </a>
     </li>
+
+    <li class="{{ activeRoutePartial('accounts') }}" id="account-menu">
+        <a href="{{ route('accounts.index', ['asset']) }}" data-tooltip="{{ 'accounts'|_ }}" aria-label="{{ 'accounts'|_ }}">
+            <em class="material-icons-outlined">account_balance_wallet</em>
+            <span>{{ 'accounts'|_ }}</span>
+        </a>
+    </li>
+
+    <li class="header">{{ 'sidebar_planning'|_ }}</li>
 
     <li class="{{ activeRoutePartial('budgets') }}" id="budget-menu">
-        <a href="{{ route('budgets.index') }}">
+        <a href="{{ route('budgets.index') }}" data-tooltip="{{ 'budgets'|_ }}" aria-label="{{ 'budgets'|_ }}">
             <em class="material-icons-outlined">pie_chart</em>
             <span>{{ 'budgets'|_ }}</span>
         </a>
     </li>
 
     <li class="{{ activeRoutePartial('subscriptions') }}">
-        <a href="{{ route('subscriptions.index') }}">
-            <em class="material-icons-outlined">calendar_month</em>
+        <a href="{{ route('subscriptions.index') }}" data-tooltip="{{ 'subscriptions'|_ }}" aria-label="{{ 'subscriptions'|_ }}">
+            <em class="material-icons-outlined">calendar_today</em>
             <span>{{ 'subscriptions'|_ }}</span>
         </a>
     </li>
 
     <li class="{{ activeRoutePartial('piggy-banks') }}">
-        <a href="{{ route('piggy-banks.index') }}">
+        <a href="{{ route('piggy-banks.index') }}" data-tooltip="{{ 'savings_goals'|_ }}" aria-label="{{ 'savings_goals'|_ }}">
             <em class="material-icons-outlined">track_changes</em>
-            <span>{{ 'piggyBanks'|_ }}</span>
+            <span>{{ 'savings_goals'|_ }}</span>
         </a>
     </li>
 
-    <li class="{{ activeRoutePartial('transactions') }} treeview" id="transaction-menu">
-        <a href="#">
-            <em class="material-icons-outlined">sync_alt</em>
-            <span>{{ 'transactions'|_ }}</span>
-            <span class="pull-right-container">
-        <span class="material-icons-outlined pull-right" aria-hidden="true">chevron_right</span>
-      </span>
-        </a>
-
-        <ul class="treeview-menu">
-            <li class="{{ activeRoutePartialObjectType('transactions', 'withdrawal') }}">
-                <a href="{{ route('transactions.index', ['withdrawal']) }}">
-                    <span class="material-icons-outlined">chevron_right</span>
-                    <span>{{ 'expenses'|_ }}</span>
-                </a>
-            </li>
-            <li class="{{ activeRoutePartialObjectType('transactions', 'deposit') }}">
-                <a href="{{ route('transactions.index', ['deposit']) }}">
-                    <span class="material-icons-outlined">chevron_right</span>
-                    <span>{{ 'income'|_ }}</span>
-                </a>
-            </li>
-            <li class="{{ activeRoutePartialObjectType('transactions', 'transfers') }}">
-                <a href="{{ route('transactions.index', ['transfers']) }}">
-                    <span class="material-icons-outlined">chevron_right</span>
-                    <span>{{ 'transfers'|_ }}</span>
-                </a>
-            </li>
-        </ul>
-    </li>
-
-    <li class="{{ activeRoutePartial('recurring') }} {{ activeRoutePartial('rules') }} treeview">
-        <a href="#">
-            <em class="material-icons-outlined">memory</em>
-            <span>{{ 'automation'|_ }}</span>
-            <span class="pull-right-container">
-        <span class="material-icons-outlined pull-right" aria-hidden="true">chevron_right</span>
-      </span>
-        </a>
-
-        <ul class="treeview-menu">
-            <li class="{{ activeRoutePartial('rules') }}">
-                <a href="{{ route('rules.index') }}">
-                    <span class="material-icons-outlined">chevron_right</span>
-                    <span>{{ 'rules'|_ }}</span>
-                </a>
-            </li>
-            <li class="{{ activeRoutePartial('recurring') }}">
-                <a href="{{ route('recurring.index') }}">
-                    <span class="material-icons-outlined">chevron_right</span>
-                    <span>{{ 'recurrences'|_ }}</span>
-                </a>
-            </li>
-            {% if true == featuringWebhooks %}
-                <li class="{{ activeRoutePartial('webhooks') }}">
-                    <a href="{{ route('webhooks.index') }}">
-                        <span class="material-icons-outlined">chevron_right</span>
-                        <span>{{ 'webhooks'|_ }}</span>
-                    </a>
-                </li>
-            {% else %}
-                <li class="">
-                    <a href="#">
-                        <span class="material-icons-outlined">chevron_right</span>
-                        <span>{{ 'webhooks'|_ }} ({{ 'webhooks_menu_disabled'|_ }})</span>
-                    </a>
-                </li>
-            {% endif %}
-        </ul>
-    </li>
-
-    <li class="{{ activeRoutePartial('accounts') }} treeview" id="account-menu">
-        <a href="#">
-            <em class="material-icons-outlined">credit_card</em>
-            <span>{{ 'accounts'|_ }}</span>
-            <span class="pull-right-container">
-        <span class="material-icons-outlined pull-right" aria-hidden="true">chevron_right</span>
-      </span>
-        </a>
-
-        <ul class="treeview-menu">
-            <li class="{{ activeRoutePartialObjectType('accounts', 'asset') }}">
-                <a href="{{ route('accounts.index', ['asset']) }}">
-                    <span class="material-icons-outlined">chevron_right</span>
-                    <span>{{ 'asset_accounts'|_ }}</span>
-                </a>
-            </li>
-            <li class="{{ activeRoutePartialObjectType('accounts', 'expense') }}">
-                <a href="{{ route('accounts.index', ['expense']) }}">
-                    <span class="material-icons-outlined">chevron_right</span>
-                    <span>{{ 'expense_accounts'|_ }}</span>
-                </a>
-            </li>
-            <li class="{{ activeRoutePartialObjectType('accounts', 'revenue') }}">
-                <a href="{{ route('accounts.index', ['revenue']) }}">
-                    <span class="material-icons-outlined">chevron_right</span>
-                    <span>{{ 'revenue_accounts'|_ }}</span>
-                </a>
-            </li>
-            <li class="{{ activeRoutePartialObjectType('accounts', 'liabilities') }}">
-                <a href="{{ route('accounts.index', ['liabilities']) }}">
-                    <span class="material-icons-outlined">chevron_right</span>
-                    <span>{{ 'liabilities_accounts'|_ }}</span>
-                </a>
-            </li>
-        </ul>
-    </li>
-
-    <li class="{{ activeRoutePartial('categories') }} {{ activeRoutePartial('tags') }} {{ activeRoutePartial('groups') }} treeview">
-        <a href="#">
-            <em class="material-icons-outlined">sell</em>
-            <span>{{ 'classification'|_ }}</span>
-            <span class="pull-right-container">
-        <span class="material-icons-outlined pull-right" aria-hidden="true">chevron_right</span>
-      </span>
-        </a>
-
-        <ul class="treeview-menu">
-            <li class="{{ activeRoutePartial('categories') }}">
-                <a href="{{ route('categories.index') }}">
-                    <span class="material-icons-outlined">chevron_right</span>
-                    <span>{{ 'categories'|_ }}</span>
-                </a>
-            </li>
-            <li class="{{ activeRoutePartial('tags') }}">
-                <a href="{{ route('tags.index') }}">
-                    <span class="material-icons-outlined">chevron_right</span>
-                    <span>{{ 'tags'|_ }}</span>
-                </a>
-            </li>
-            <li class="{{ activeRoutePartial('object-groups') }}">
-                <a href="{{ route('object-groups.index') }}">
-                    <span class="material-icons-outlined">chevron_right</span>
-                    <span>{{ 'object_groups_menu_bar'|_ }}</span>
-                </a>
-            </li>
-        </ul>
-    </li>
+    <li class="header">{{ 'sidebar_manage'|_ }}</li>
 
     <li class="{{ activeRoutePartial('reports') }}" id="report-menu">
-        <a href="{{ route('reports.index') }}"> {# relative route! #}
-            <em class="material-icons-outlined">bar_chart</em>
-            <span>{{ 'reports'|_ }}</span>
+        <a href="{{ route('reports.index') }}" data-tooltip="{{ 'analytics'|_ }}" aria-label="{{ 'analytics'|_ }}">
+            <em class="material-icons-outlined">analytics</em>
+            <span>{{ 'analytics'|_ }}</span>
         </a>
     </li>
 
+    <li class="{{ activeRoutePartial('recurring') }} {{ activeRoutePartial('rules') }} {{ activeRoutePartial('rule-groups') }} {{ activeRoutePartial('webhooks') }}">
+        <a href="{{ route('rules.index') }}" data-tooltip="{{ 'automation'|_ }}" aria-label="{{ 'automation'|_ }}">
+            <em class="material-icons-outlined">bolt</em>
+            <span>{{ 'automation'|_ }}</span>
+        </a>
+    </li>
 
-    {% if config('firefly.feature_flags.export') %}
-        <li class="{{ activeRoutePartial('export') }}" id="report-menu">
-            <a href="{{ route('export.index') }}">
-                <em class="material-icons-outlined">upload</em>
-                <span>{{ 'export_data_menu'|_ }}</span>
-            </a>
-        </li>
-    {% endif %}
+    <li class="{{ activeRoutePartial('categories') }} {{ activeRoutePartial('tags') }} {{ activeRoutePartial('object-groups') }}">
+        <a href="{{ route('categories.index') }}" data-tooltip="{{ 'categories_and_tags'|_ }}" aria-label="{{ 'categories_and_tags'|_ }}">
+            <em class="material-icons-outlined">sell</em>
+            <span>{{ 'categories_and_tags'|_ }}</span>
+        </a>
+    </li>
 
-    {# "Options" (profile/preferences/currencies/exchange-rates/settings) and "Logout"
-       moved to the dropdown under the user's name in the header (layout/default.twig) --
-       the sidebar is primary navigation only now. #}
+    <li class="sidebar-divider" role="separator"></li>
+
+    <li class="{{ activeRoutePartial('preferences') }} {{ activeRoutePartial('profile') }} {{ activeRoutePartial('currencies') }} {{ activeRoutePartial('exchange-rates') }} {{ activeRoutePartial('export') }} {{ activeRoutePartial('settings') }}">
+        <a href="{{ route('preferences.index') }}" data-tooltip="{{ 'profile_settings'|_ }}" aria-label="{{ 'profile_settings'|_ }}">
+            <em class="material-icons-outlined">settings</em>
+            <span>{{ 'profile_settings'|_ }}</span>
+        </a>
+    </li>
 </ul>
