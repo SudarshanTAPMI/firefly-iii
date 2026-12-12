@@ -282,7 +282,9 @@ $(function () {
     // Vue forms insert feedback after page load. Keep the Vue-owned element in
     // place, but present it as a toast; errors remain until dismissed.
     function prepareFormToasts(root) {
-        $(root).find('form .alert.alert-dismissible').addBack('form .alert.alert-dismissible').each(function () {
+        $(root).find('.alert.alert-dismissible').addBack('.alert.alert-dismissible').filter(function () {
+            return $(this).closest('form').length > 0;
+        }).each(function () {
             var toast = this;
             if (toast.dataset.ffToastReady || (!toast.classList.contains('alert-success') && !toast.classList.contains('alert-danger'))) {
                 return;

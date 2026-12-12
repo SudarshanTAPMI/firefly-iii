@@ -1,7 +1,10 @@
 <link href="v1/css/toast-v2.css?v={{ $FF_VERSION }}" rel="stylesheet">
 <div class="ff-v2-toasts" aria-live="polite">
     <template x-if="notifications.success.show">
-        <div class="ff-v2-toast" role="status" x-data="{ timer: null, init() { this.timer = setTimeout(() => notifications.success.show = false, 3000) }, destroy() { clearTimeout(this.timer) } }">
+        <div class="ff-v2-toast" role="status"
+             x-data="{ timer: null, hovered: false, focused: false, init() { this.startTimer() }, startTimer() { clearTimeout(this.timer); if (!this.hovered && !this.focused) this.timer = setTimeout(() => notifications.success.show = false, 3000) }, pauseTimer() { clearTimeout(this.timer) }, destroy() { clearTimeout(this.timer) } }"
+             @mouseenter="hovered = true; pauseTimer()" @mouseleave="hovered = false; startTimer()"
+             @focusin="focused = true; pauseTimer()" @focusout="if (!$el.contains($event.relatedTarget)) { focused = false; startTimer() }">
             <span class="material-icons-outlined ff-v2-toast__icon ff-v2-toast__icon--success" aria-hidden="true">check</span>
             <div class="ff-v2-toast__body">
                 <strong>{{ __('firefly.flash_success') }}</strong>
